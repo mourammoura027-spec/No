@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nivora RP Store PRO</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#000;
+color:#fff;
+overflow:hidden;
+}
+
+.container{max-width:900px;margin:auto;padding:20px}
+
+.title{
+text-align:center;
+font-size:42px;
+text-shadow:0 0 12px #ff00ff;
+}
+
+.box{
+background:#111;
+padding:15px;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.btn{
+padding:10px;
+border:none;
+border-radius:8px;
+font-weight:800;
+cursor:pointer;
+margin:4px;
+}
+
+.green{background:#25d366}
+.red{background:#ff4444;color:#fff}
+.neon{background:linear-gradient(90deg,#ff00ff,#00ffff)}
+
+.cart{
+position:fixed;
+right:10px;
+top:10px;
+background:#111;
+padding:12px;
+border-radius:10px;
+width:260px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#0f0f0f;
+padding:20px;
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+display:none;
+z-index:9999;
+box-shadow:0 0 20px #00ff99;
+}
+
+/* DINHEIRO SUBINDO */
+.money{
+position:fixed;
+color:#00ff66;
+font-weight:bold;
+font-size:20px;
+animation:up 1.5s ease-out forwards;
+z-index:9999;
+pointer-events:none;
+}
+
+@keyframes up{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-120px);opacity:0}
+}
+
+/* FOGOS */
+.fire{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+background:yellow;
+animation:boom 1s ease-out forwards;
+z-index:9998;
+}
+
+@keyframes boom{
+0%{transform:scale(1);opacity:1}
+100%{transform:scale(0);opacity:0;transform:translateY(-200px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">NIVORA RP STORE</h1>
+
+<!-- CASH -->
+<div class="box">
+<h3>💵 CASH (1000 = R$1)</h3>
+
+<button class="btn red" onclick="cash=Math.max(1000,cash-1000);update()">-</button>
+<span id="cash">1000</span>
+<button class="btn green" onclick="cash+=1000;update()">+</button>
+
+<button class="btn neon" onclick="addCash()">Adicionar CASH</button>
+</div>
+
+<!-- COINS -->
+<div class="box">
+<h3>🪙 COINS (1 = R$10)</h3>
+
+<button class="btn red" onclick="coins=Math.max(1,coins-1);update()">-</button>
+<span id="coins">1</span>
+<button class="btn green" onclick="coins+=1;update()">+</button>
+
+<button class="btn neon" onclick="addCoins()">Adicionar COINS</button>
+</div>
+
+</div>
+
+<!-- CARRINHO -->
+<div class="cart">
+🛒 CARRINHO<br><br>
+
+💵 CASH: R$ <span id="cashVal">0</span><br>
+🪙 COINS: R$ <span id="coinsVal">0</span><br><br>
+
+💰 TOTAL: R$ <span id="total">0</span><br><br>
+
+<select id="seller">
+<option value="anjo">7AnjoX</option>
+<option value="biel">7BielX</option>
+</select>
+
+<br><br>
+
+<button class="btn green" onclick="comprar()">COMPRAR AGORA</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">Compra realizada!</div>
+
+<script>
+
+let cash=1000;
+let coins=1;
+
+let cashValue=0;
+let coinsValue=0;
+
+// UPDATE
+function update(){
+
+document.getElementById("cash").innerText=cash;
+document.getElementById("coins").innerText=coins;
+
+cashValue=cash/1000;
+coinsValue=coins*10;
+
+let total=cashValue+coinsValue;
+
+document.getElementById("cashVal").innerText=cashValue.toFixed(2);
+document.getElementById("coinsVal").innerText=coinsValue.toFixed(2);
+document.getElementById("total").innerText=total.toFixed(2);
+}
+
+// CASH
+function addCash(){
+moneyPop(cashValue);
+}
+
+// COINS
+function addCoins(){
+moneyPop(coinsValue);
+}
+
+// DINHEIRO SUBINDO
+function moneyPop(value){
+
+for(let i=0;i<6;i++){
+let el=document.createElement("div");
+el.className="money";
+el.innerText="+ R$"+value.toFixed(2);
+
+el.style.left=Math.random()*window.innerWidth+"px";
+el.style.top=(window.innerHeight/2)+"px";
+
+document.body.appendChild(el);
+
+setTimeout(()=>el.remove(),1500);
+}
+}
+
+// FOGOS
+function firework(){
+for(let i=0;i<25;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*window.innerWidth+"px";
+f.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+// POPUP
+function popup(){
+let p=document.getElementById("popup");
+p.style.display="block";
+setTimeout(()=>p.style.display="none",2000);
+}
+
+// COMPRAR
+function comprar(){
+
+let seller=document.getElementById("seller").value;
+
+let total=cashValue+coinsValue;
+
+let msg="🛒 COMPRA NIVORA RP%0A%0A";
+msg+="💵 Cash: R$"+cashValue.toFixed(2)+"%0A";
+msg+="🪙 Coins: R$"+coinsValue.toFixed(2)+"%0A";
+msg+="💰 Total: R$"+total.toFixed(2)+"%0A%0A";
+msg+="👤 Vendedor: "+seller;
+
+let link=seller==="biel"
+?"https://wa.me/5534991116468?text="
+:"https://wa.me/5544991148268?text=";
+
+window.open(link+encodeURIComponent(msg),"_blank");
+
+// efeitos
+popup();
+firework();
+moneyPop(total);
+}
+
+update();
+
+</script>
+
+</body>
+</html>
